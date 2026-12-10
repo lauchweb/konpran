@@ -1,144 +1,491 @@
-<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <title>Konpran - Official Website</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Konpran - Official Website</title>
 
-<meta
-name="description"
-content="Konpran looks closely at what is there, how it is used, what surrounds it, and what might change its place in a life."
+  <meta
+    name="description"
+    content="Konpran looks closely at what is there, how it is used, what surrounds it, and what might change its place in a life."
+  >
 
-<meta
-name="viewport"
-content="width=device-width, initial-scale=1.0"
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
 
-<meta
-name="robots"
-content="index, follow, max-image-preview:large"
+  <meta
+    name="robots"
+    content="index, follow, max-image-preview:large"
+  >
 
-<meta
-name="author"
-content="Konpran"
+  <meta name="author" content="Konpran">
+  <meta name="theme-color" content="#F4F7FA">
 
-<meta
-name="theme-color"
-content="#ffffff"
+  <!-- Canonical -->
+  <link rel="canonical" href="https://konpran.com/">
 
-<!-- Canonical --> <link rel="canonical" href="https://konpran.com/" > <!-- Favicon --> <link rel="icon" type="image/x-icon" href="/favicon.ico" > <!-- Open Graph -->
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
 
-<meta
-property="og:type"
-content="website"
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Konpran">
+  <meta
+    property="og:description"
+    content="Konpran looks closely at what is there, how it is used, what surrounds it, and what might change its place in a life."
+  >
+  <meta property="og:url" content="https://konpran.com/">
+  <meta property="og:site_name" content="Konpran">
+  <meta property="og:image" content="https://konpran.com/og.jpg">
 
-<meta
-property="og:title"
-content="Konpran"
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Konpran">
+  <meta
+    name="twitter:description"
+    content="Konpran looks closely at what is there, how it is used, what surrounds it, and what might change its place in a life."
+  >
+  <meta name="twitter:image" content="https://konpran.com/og.jpg">
 
-<meta
-property="og:description"
-content="Konpran looks closely at what is there, how it is used, what surrounds it, and what might change its place in a life."
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Konpran",
+    "url": "https://konpran.com/"
+  }
+  </script>
 
-<meta
-property="og:url"
-content="https://konpran.com/"
+  <style>
+    :root {
+      /* Brand colours */
+      --navy: #233D59;
+      --blue: #52779B;
+      --blue-accent: #91AFCB;
+      --body-text: #526477;
 
-<meta
-property="og:site_name"
-content="Konpran"
+      /* Surfaces */
+      --background: #F4F7FA;
+      --surface: #FFFFFF;
 
-<meta
-property="og:image"
-content="https://konpran.com/og.jpg"
+      /* Supporting colours */
+      --muted: #71849A;
+      --focus: #52779B;
 
-<!-- Twitter / X -->
+      /* Layout */
+      --content-width: 880px;
+      --reading-width: 720px;
+    }
 
-<meta
-name="twitter:card"
-content="summary_large_image"
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-<meta
-name="twitter:title"
-content="Konpran"
+    html {
+      scroll-behavior: smooth;
+    }
 
-<meta
-name="twitter:description"
-content="Konpran looks closely at what is there, how it is used, what surrounds it, and what might change its place in a life."
+    body {
+      min-height: 100vh;
+      background: var(--background);
+      color: var(--navy);
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Helvetica,
+        Arial,
+        sans-serif;
+      font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
 
-<meta
-name="twitter:image"
-content="https://konpran.com/og.jpg"
+    a {
+      color: inherit;
+    }
 
-<!-- Structured Data --> <script type="application/ld+json"> { "@context": "https://schema.org", "@type": "Organization", "name": "Konpran", "url": "https://konpran.com/" } </script> <style> :root { --black: #111111; --muted: #666666; --light: #888888; --background: #ffffff; } * { box-sizing: border-box; margin: 0; padding: 0; } html { scroll-behavior: smooth; } body { min-height: 100vh; background: var(--background); color: var(--black); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-weight: 400; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; } a { color: inherit; } .page { min-height: 100vh; display: flex; flex-direction: column; padding: 42px 48px 28px; } main { flex: 1; display: flex; align-items: center; } .content { width: 100%; max-width: 880px; margin: 0 auto; padding: 80px 0 0; } .description { max-width: 720px; margin-bottom: 28px; font-size: 18px; line-height: 1.7; font-weight: 400; letter-spacing: -0.005em; color: var(--muted); } .description:last-child { margin-bottom: 0; } /* Menu */ header { width: 100%; max-width: 880px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: center; } nav { display: flex; align-items: center; gap: 28px; } nav a { display: inline-block; color: var(--black); text-decoration: none; font-size: 14px; line-height: 1.5; font-weight: 500; letter-spacing: -0.005em; border-bottom: 1px solid var(--black); padding-bottom: 3px; transition: opacity 180ms ease; } nav a:hover { opacity: 0.5; } nav a:focus-visible { outline: 2px solid var(--black); outline-offset: 5px; } /* Footer */ footer { width: 100%; display: flex; justify-content: space-between; align-items: center; padding-top: 30px; font-size: 12px; line-height: 1.5; font-weight: 400; letter-spacing: 0.01em; color: var(--light); } footer a { color: var(--light); text-decoration: none; border-bottom: 1px solid transparent; transition: opacity 180ms ease; } footer a:hover { opacity: 0.5; } footer a:focus-visible { outline: 2px solid var(--light); outline-offset: 4px; } /* Tablet / mobile */ @media (max-width: 600px) { .page { padding: 28px 24px 22px; } .content { padding: 60px 0 0; } .description { margin-bottom: 26px; font-size: 16px; line-height: 1.7; } header { max-width: 880px; justify-content: flex-start; } nav { gap: 18px; flex-wrap: wrap; } nav a { font-size: 13px; } footer { padding-top: 24px; flex-direction: column; align-items: flex-start; gap: 8px; } } /* Very small screens */ @media (max-width: 380px) { .page { padding-left: 20px; padding-right: 20px; } nav { gap: 14px; } } </style> </head> <body> <div class="page">
-<main>
+    .page {
+      width: 100%;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      padding: 42px 48px 28px;
+    }
 
-  <section class="content">
+    /* Main composition */
 
-    <p class="description">
-      It begins with what is there.
-    </p>
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
 
-    <p class="description">
-      Look closely at how it is used, what has led to it, what surrounds
-      it, and what has simply remained. The closer the look, the more
-      the first question can shift.
-    </p>
+    .content {
+      width: 100%;
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding: 48px 52px 42px;
+      background: var(--surface);
+      border-radius: 5px;
+    }
 
-    <p class="description">
-      Look at what affects what. A small adjustment can reach further
-      than expected. Sometimes something needs to move. Sometimes it is
-      better left alone. The work continues until what remains makes
-      sense as a whole.
-    </p>
+    /* Brand wordmark */
 
-    <p class="description">
-      Then it leaves.
-    </p>
+    .brand {
+      display: inline-block;
+      margin-bottom: 76px;
+      color: var(--navy);
+      font-size: 23px;
+      line-height: 1;
+      font-weight: 650;
+      letter-spacing: 0.075em;
+      text-decoration: none;
+    }
 
-    <p class="description">
-      It is used, handled, placed, remembered. It finds its place in a
-      life that can never be fully known. The task is to look closely
-      enough, question what needs questioning, and make each decision
-      count. What follows belongs to the life it enters.
-    </p>
+    .brand span {
+      color: var(--blue);
+    }
 
-  </section>
+    /* Philosophy */
 
-</main>
+    .description {
+      max-width: var(--reading-width);
+      margin-bottom: 25px;
+      color: var(--body-text);
+      font-size: 17px;
+      line-height: 1.8;
+      font-weight: 400;
+      letter-spacing: -0.005em;
+    }
 
-<header>
+    .description:last-child {
+      margin-bottom: 0;
+    }
 
-  <nav aria-label="Main navigation">
+    .description.opening {
+      color: var(--navy);
+      font-size: 25px;
+      line-height: 1.45;
+      font-weight: 550;
+      letter-spacing: -0.025em;
+      margin-bottom: 25px;
+    }
 
-    <a href="/about.html">
-      About
-    </a>
+    .description.closing {
+      color: var(--blue);
+      font-size: 25px;
+      line-height: 1.45;
+      font-weight: 550;
+      letter-spacing: -0.025em;
+      margin-top: 36px;
+      margin-bottom: 25px;
+    }
 
-    <a href="/philosophy.html">
-      Philosophy
-    </a>
+    /* Navigation */
 
-    <a href="mailto:talk@konpran.com">
-      Get in touch
-    </a>
+    header {
+      width: 100%;
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding: 28px 52px 0;
+    }
 
-  </nav>
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
 
-</header>
+    nav a {
+      display: inline-block;
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 13px;
+      line-height: 1.6;
+      font-weight: 550;
+      letter-spacing: 0.005em;
+      transition: color 180ms ease;
+    }
 
-<footer>
+    nav a:hover {
+      color: var(--blue);
+    }
 
-  <span>
-    KONPRAN © 2026
-  </span>
+    nav a:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 5px;
+      border-radius: 2px;
+    }
 
-  <span>
-    <a href="/privacy.html">
-      Privacy
-    </a>
+    nav a.contact {
+      color: var(--blue);
+    }
 
-    ·
+    nav a.contact:hover {
+      color: var(--navy);
+    }
 
-    <a href="/terms.html">
-      Terms
-    </a>
-  </span>
+    /* Footer */
 
-</footer>
+    footer {
+      width: 100%;
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding: 24px 52px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      line-height: 1.6;
+      font-weight: 450;
+      letter-spacing: 0.025em;
+      color: var(--muted);
+    }
 
-</div> </body> </html>
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+
+    footer a:hover {
+      color: var(--blue);
+    }
+
+    footer a:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    .legal {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .legal .separator {
+      color: var(--blue-accent);
+    }
+
+    /* Tablet */
+
+    @media (max-width: 900px) {
+      .page {
+        padding: 32px 28px 24px;
+      }
+
+      .content {
+        padding: 42px 38px;
+      }
+
+      header,
+      footer {
+        padding-left: 38px;
+        padding-right: 38px;
+      }
+
+      .brand {
+        margin-bottom: 60px;
+      }
+    }
+
+    /* Mobile */
+
+    @media (max-width: 600px) {
+      .page {
+        padding: 18px 14px 20px;
+      }
+
+      main {
+        align-items: flex-start;
+      }
+
+      .content {
+        padding: 32px 25px 36px;
+        border-radius: 4px;
+      }
+
+      .brand {
+        font-size: 21px;
+        margin-bottom: 54px;
+      }
+
+      .description {
+        font-size: 15px;
+        line-height: 1.8;
+        margin-bottom: 23px;
+      }
+
+      .description.opening,
+      .description.closing {
+        font-size: 22px;
+        line-height: 1.45;
+      }
+
+      .description.closing {
+        margin-top: 30px;
+        margin-bottom: 23px;
+      }
+
+      header {
+        padding: 25px 25px 0;
+      }
+
+      nav {
+        gap: 23px;
+        flex-wrap: wrap;
+      }
+
+      nav a {
+        font-size: 13px;
+      }
+
+      footer {
+        padding: 25px 25px 0;
+        font-size: 11px;
+        gap: 12px;
+      }
+    }
+
+    /* Small mobile */
+
+    @media (max-width: 380px) {
+      .page {
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+
+      .content {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      header,
+      footer {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      nav {
+        gap: 17px;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* Reduced motion */
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page">
+
+    <main>
+
+      <section class="content" aria-label="Konpran philosophy">
+
+        <a href="/" class="brand" aria-label="Konpran home">
+          KONPRAN<span>.</span>
+        </a>
+
+        <p class="description opening">
+          It begins with what is there.
+        </p>
+
+        <p class="description">
+          Look closely at how it is used, what has led to it, what surrounds
+          it, and what has simply remained. The closer the look, the more
+          the first question can shift.
+        </p>
+
+        <p class="description">
+          Look at what affects what. A small adjustment can reach further
+          than expected. Sometimes something needs to move. Sometimes it is
+          better left alone. The work continues until what remains makes
+          sense as a whole.
+        </p>
+
+        <p class="description closing">
+          Then it leaves.
+        </p>
+
+        <p class="description">
+          It is used, handled, placed, remembered. It finds its place in a
+          life that can never be fully known. The task is to look closely
+          enough, question what needs questioning, and make each decision
+          count. What follows belongs to the life it enters.
+        </p>
+
+      </section>
+
+    </main>
+
+    <header>
+
+      <nav aria-label="Main navigation">
+
+        <a href="/about.html">
+          About
+        </a>
+
+        <a href="/philosophy.html">
+          Philosophy
+        </a>
+
+        <a href="mailto:talk@konpran.com" class="contact">
+          Get in touch
+        </a>
+
+      </nav>
+
+    </header>
+
+    <footer>
+
+      <span>
+        KONPRAN © 2026
+      </span>
+
+      <span class="legal">
+
+        <a href="/privacy.html">
+          Privacy
+        </a>
+
+        <span class="separator">·</span>
+
+        <a href="/terms.html">
+          Terms
+        </a>
+
+      </span>
+
+    </footer>
+
+  </div>
+
+</body>
+</html>
