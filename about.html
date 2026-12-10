@@ -14,54 +14,47 @@
 
   <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="author" content="Konpran">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#FFFFFF">
 
-  <meta
-    property="og:type"
-    content="website"
-  >
-
-  <meta
-    property="og:title"
-    content="About Konpran"
-  >
-
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About Konpran">
   <meta
     property="og:description"
     content="Konpran works across physical and digital products, services and experiences, looking closely at what makes something what it is and what belongs."
   >
+  <meta property="og:site_name" content="Konpran">
 
-  <meta
-    property="og:site_name"
-    content="Konpran"
-  >
-
-  <meta
-    name="twitter:card"
-    content="summary"
-  >
-
-  <meta
-    name="twitter:title"
-    content="About Konpran"
-  >
-
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="About Konpran">
   <meta
     name="twitter:description"
     content="Konpran works across physical and digital products, services and experiences, looking closely at what makes something what it is and what belongs."
   >
 
-  <link
-    rel="icon"
-    href="favicon.ico"
-  >
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico">
 
   <style>
     :root {
-      --black: #111111;
-      --muted: #666666;
-      --light: #888888;
-      --background: #ffffff;
+      /* Konpran blue identity */
+      --navy: #24496D;
+      --headline: #315F89;
+      --body-text: #405E7A;
+      --blue: #527FA7;
+      --accent: #91AFCB;
+
+      /* Background */
+      --background: #FFFFFF;
+
+      /* Supporting text */
+      --muted: #68819A;
+      --focus: #315F89;
+
+      /* Layout */
+      --content-width: 880px;
+      --reading-width: 720px;
     }
 
     * {
@@ -77,7 +70,7 @@
     body {
       min-height: 100vh;
       background: var(--background);
-      color: var(--black);
+      color: var(--navy);
 
       font-family:
         -apple-system,
@@ -93,148 +86,247 @@
       text-rendering: optimizeLegibility;
     }
 
+    a {
+      color: inherit;
+    }
+
     .page {
-      min-height: 100vh;
+      width: 100%;
+      min-height: 100svh;
       display: flex;
       flex-direction: column;
       padding: 42px 48px 28px;
     }
 
+    /* Main composition */
+
     main {
       flex: 1;
       display: flex;
       align-items: center;
+      justify-content: center;
     }
 
     .content {
       width: 100%;
-      max-width: 880px;
+      max-width: var(--content-width);
       margin: 0 auto;
-      padding: 80px 0;
     }
+
+    /* Brand and independent identity */
+
+    .brand-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 76px;
+    }
+
+    .brand {
+      display: inline-block;
+      color: var(--navy);
+      font-size: 23px;
+      line-height: 1;
+      font-weight: 650;
+      letter-spacing: 0.075em;
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--blue);
+    }
+
+    .identity {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 14px;
+      background: #EDF3F8;
+      border-radius: 30px;
+      color: var(--headline);
+      font-size: 10px;
+      line-height: 1.4;
+      font-weight: 600;
+      letter-spacing: 0.075em;
+    }
+
+    .identity-dot {
+      width: 6px;
+      height: 6px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--blue);
+    }
+
+    /* Page heading */
 
     h1 {
-      max-width: 720px;
+      max-width: var(--reading-width);
       margin-bottom: 38px;
 
+      color: var(--headline);
       font-size: clamp(42px, 5vw, 52px);
       line-height: 1.05;
-      font-weight: 400;
+      font-weight: 550;
       letter-spacing: -0.045em;
-
-      color: var(--black);
     }
 
+    /* About content */
+
     .description {
-      max-width: 720px;
+      max-width: var(--reading-width);
       margin-bottom: 28px;
 
-      font-size: 18px;
-      line-height: 1.7;
+      color: var(--body-text);
+      font-size: 17px;
+      line-height: 1.8;
       font-weight: 400;
       letter-spacing: -0.005em;
-
-      color: var(--muted);
     }
 
     .description:last-child {
       margin-bottom: 0;
     }
 
-    /* Menu */
+    /* Navigation */
 
     header {
       width: 100%;
-      max-width: 880px;
+      max-width: var(--content-width);
       margin: 0 auto;
-
-      display: flex;
-      justify-content: flex-start;
-      align-items: center;
+      padding-top: 30px;
     }
 
     nav {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 32px;
     }
 
     nav a {
       display: inline-block;
-
-      color: var(--black);
+      color: var(--navy);
       text-decoration: none;
 
-      font-size: 14px;
-      line-height: 1.5;
-      font-weight: 500;
-      letter-spacing: -0.005em;
+      font-size: 13px;
+      line-height: 1.6;
+      font-weight: 550;
+      letter-spacing: 0.005em;
 
-      border-bottom: 1px solid var(--black);
-      padding-bottom: 3px;
-
-      transition: opacity 180ms ease;
+      transition: color 180ms ease;
     }
 
     nav a:hover {
-      opacity: 0.5;
+      color: var(--blue);
     }
 
     nav a:focus-visible {
-      outline: 2px solid var(--black);
+      outline: 2px solid var(--focus);
       outline-offset: 5px;
+      border-radius: 2px;
+    }
+
+    nav a.contact {
+      color: var(--blue);
+    }
+
+    nav a.contact:hover {
+      color: var(--navy);
     }
 
     /* Footer */
 
     footer {
       width: 100%;
+      max-width: var(--content-width);
+      margin: 0 auto;
+      padding-top: 25px;
+
       display: flex;
       justify-content: space-between;
       align-items: center;
 
-      padding-top: 30px;
+      font-size: 11px;
+      line-height: 1.6;
+      font-weight: 450;
+      letter-spacing: 0.025em;
 
-      font-size: 12px;
-      line-height: 1.5;
-      font-weight: 400;
-      letter-spacing: 0.01em;
-
-      color: var(--light);
+      color: var(--muted);
     }
 
     footer a {
-      color: var(--light);
+      color: var(--muted);
       text-decoration: none;
-      border-bottom: 1px solid transparent;
-
-      transition: opacity 180ms ease;
+      transition: color 180ms ease;
     }
 
     footer a:hover {
-      opacity: 0.5;
+      color: var(--blue);
     }
 
     footer a:focus-visible {
-      outline: 2px solid var(--light);
+      outline: 2px solid var(--focus);
       outline-offset: 4px;
     }
 
-    /* Tablet / mobile */
+    .legal {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .legal .separator {
+      color: var(--accent);
+    }
+
+    /* Tablet */
+
+    @media (max-width: 900px) {
+      .page {
+        padding: 36px 32px 26px;
+      }
+
+      .brand-row {
+        margin-bottom: 64px;
+      }
+
+      h1 {
+        font-size: clamp(42px, 5vw, 50px);
+      }
+
+      .description {
+        font-size: 16px;
+      }
+    }
+
+    /* Mobile */
 
     @media (max-width: 600px) {
-
       .page {
         padding: 28px 24px 22px;
       }
 
-      .content {
-        padding: 60px 0;
+      main {
+        align-items: flex-start;
+      }
+
+      .brand-row {
+        margin-bottom: 55px;
+        gap: 15px;
+      }
+
+      .brand {
+        font-size: 21px;
+      }
+
+      .identity {
+        font-size: 9px;
+        padding: 8px 10px;
+        letter-spacing: 0.055em;
       }
 
       h1 {
         margin-bottom: 30px;
-
         font-size: clamp(38px, 11vw, 46px);
         line-height: 1.05;
         letter-spacing: -0.05em;
@@ -242,18 +334,16 @@
 
       .description {
         margin-bottom: 26px;
-
-        font-size: 16px;
-        line-height: 1.7;
+        font-size: 15px;
+        line-height: 1.8;
       }
 
       header {
-        max-width: 880px;
-        justify-content: flex-start;
+        padding-top: 28px;
       }
 
       nav {
-        gap: 18px;
+        gap: 23px;
         flex-wrap: wrap;
       }
 
@@ -262,22 +352,26 @@
       }
 
       footer {
-        padding-top: 24px;
-
-        flex-direction: column;
-        align-items: flex-start;
-
-        gap: 8px;
+        padding-top: 26px;
+        font-size: 11px;
+        gap: 12px;
       }
     }
 
-    /* Very small screens */
+    /* Small mobile */
 
     @media (max-width: 380px) {
-
       .page {
         padding-left: 20px;
         padding-right: 20px;
+      }
+
+      .brand-row {
+        align-items: flex-start;
+      }
+
+      .identity {
+        font-size: 8px;
       }
 
       h1 {
@@ -285,7 +379,26 @@
       }
 
       nav {
-        gap: 14px;
+        gap: 17px;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* Reduced motion */
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
@@ -295,10 +408,26 @@
 
   <div class="page">
 
-    <!-- Main content -->
-
     <main>
+
       <section class="content" aria-labelledby="page-title">
+
+        <!-- Brand and identity -->
+
+        <div class="brand-row">
+
+          <a href="index.html" class="brand" aria-label="Konpran home">
+            KONPRAN<span>.</span>
+          </a>
+
+          <span class="identity">
+            <span class="identity-dot"></span>
+            INDEPENDENT THINKING
+          </span>
+
+        </div>
+
+        <!-- Main content -->
 
         <h1 id="page-title">About</h1>
 
@@ -336,16 +465,29 @@
         </p>
 
       </section>
+
     </main>
 
-    <!-- Menu -->
+    <!-- Navigation -->
 
     <header>
+
       <nav aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="philosophy.html">Philosophy</a>
-        <a href="mailto:talk@konpran.com">Get in touch</a>
+
+        <a href="index.html">
+          Home
+        </a>
+
+        <a href="philosophy.html">
+          Philosophy
+        </a>
+
+        <a href="mailto:talk@konpran.com" class="contact">
+          Get in touch
+        </a>
+
       </nav>
+
     </header>
 
     <!-- Footer -->
@@ -356,10 +498,18 @@
         KONPRAN © 2026
       </span>
 
-      <span>
-        <a href="privacy.html">Privacy</a>
-        ·
-        <a href="terms.html">Terms</a>
+      <span class="legal">
+
+        <a href="privacy.html">
+          Privacy
+        </a>
+
+        <span class="separator">·</span>
+
+        <a href="terms.html">
+          Terms
+        </a>
+
       </span>
 
     </footer>
